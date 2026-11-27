@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EFE6;--ink:#231F20;--muted:#6d675e;--brick:#BB4430}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;padding:clamp(24px,6vw,80px) clamp(16px,5vw,64px)}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.03em;margin:0 0 .3em}
+h1 em{font-weight:400;color:var(--brick)}
+p.lede{max-width:60ch;line-height:1.7;color:#4a4540;margin:0 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
+.swatch{height:200px;display:grid;place-items:center;font-size:2rem;font-weight:700;position:relative;overflow:hidden}
+.card .body{padding:20px 22px 24px}
+.card h2{font-family:'Fraunces',serif;font-size:1.7rem;margin:0 0 .3em}
+.card p{line-height:1.6;color:#4a4540;margin:0 0 1em;font-size:.95rem}
+.card .tags{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--muted)}
+.s1{background:radial-gradient(circle at 70% 40%,rgba(255,106,61,.35),transparent 50%),#06070c;color:#ecebe7;font-family:'Space Grotesk',sans-serif}
+.s1::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 80% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 60% 50%,#fff,transparent),radial-gradient(1px 1px at 90% 80%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent)}
+.s2{background:#0f3d6e;color:#eaf3ff;font-family:'IBM Plex Sans Condensed',sans-serif;letter-spacing:.05em;
+  background-image:linear-gradient(rgba(214,232,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(214,232,255,.1) 1px,transparent 1px);background-size:20px 20px}
+.s3{background:#F3EFE6;color:#231F20;font-family:'Fraunces',serif;font-style:italic;background-image:radial-gradient(circle,rgba(35,31,32,.15) 1px,transparent 1.2px);background-size:18px 18px}
+.s3 span{background:#BB4430;color:#fff;font-family:'Fira Code',monospace;font-style:normal;font-size:.9rem;padding:.6em 1.1em;border-radius:99px;position:absolute;transform:rotate(-12deg);bottom:26px;left:30px;box-shadow:0 3px 0 #231F20}
+.back{display:inline-block;margin-top:48px;font-family:'Fira Code',monospace;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+  <h1>Three <em>directions</em></h1>
+  <p class="lede">Each concept uses the same content: about, rocketry, robotics, photos and doodles. They differ in mood, typography, layout and the interactive hero. Open each one and play with the top section.</p>
+  <div class="grid">
+    <a class="card" href="orbit.html">
+      <div class="swatch s1">Orbit</div>
+      <div class="body"><h2>A · Orbit</h2><p>Dark, cinematic, astro-themed. The hero is a parallax starfield: your cursor draws constellations, and every click launches a rocket that bursts into a new star. Nav links orbit your portrait like satellites.</p><div class="tags">Space Grotesk · JetBrains Mono · flame orange</div></div>
+    </a>
+    <a class="card" href="blueprint.html">
+      <div class="swatch s2">BLUEPRINT</div>
+      <div class="body"><h2>B · Blueprint</h2><p>Engineering drawing aesthetic. The grid warps like a lens under your cursor, your name is drafted stroke by stroke, and you can click-drag anywhere to place live dimension lines. Navigation is the drawing's title block.</p><div class="tags">IBM Plex Mono / Condensed · blueprint blue · safety yellow</div></div>
+    </a>
+    <a class="card" href="fieldnotes.html">
+      <div class="swatch s3">Hello, I'm Patrick!<span>Rocketry ↗</span></div>
+      <div class="body"><h2>C · Field Notes</h2><p>Your current olive and brick palette, made editorial. The bouncing buttons are now physics stickers you can grab, throw, shake and flip gravity on. Click empty space to drop donuts. The portrait is a polaroid you rub to reveal.</p><div class="tags">Fraunces · Fira Code · olive / brick / cream</div></div>
+    </a>
+  </div>
+  <a class="back" href="../index.html">← current site</a>
+</body>
+</html>

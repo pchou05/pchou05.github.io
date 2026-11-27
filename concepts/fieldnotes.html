@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrick Chou — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EFE6; --paper-2:#EAE4D6; --sand:#DED5C2; --ink:#231F20; --muted:#6d675e;
+  --olive:#4F5D2F; --olive-2:#3c4723; --brick:#BB4430; --brick-2:#a03820; --butter:#E9C46A;
+  --serif:'Fraunces',Georgia,serif; --mono:'Fira Code',ui-monospace,monospace;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* subtle paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.bar{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,56px)}
+.bar .logo{font-family:var(--serif);font-weight:800;font-size:1.25rem;text-decoration:none}
+.bar .logo span{color:var(--brick)}
+.bar .ctrls{display:flex;gap:8px}
+.bar button{font-family:var(--mono);font-size:.72rem;padding:.5rem .85rem;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.bar button:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- HERO playground ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--paper);
+  background-image:radial-gradient(circle,rgba(35,31,32,.13) 1px,transparent 1.2px);background-size:22px 22px}
+.hero-title{position:absolute;left:clamp(16px,6vw,96px);top:50%;transform:translateY(-60%);z-index:2;max-width:min(760px,90vw)}
+.hero-title .kicker{font-family:var(--mono);font-size:.8rem;color:var(--olive);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.hero-title .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--brick)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(3.2rem,9vw,8rem);line-height:.9;letter-spacing:-.035em;margin:0;font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--brick)}
+.hero-title p{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;max-width:40ch;color:#4a4540;margin:1.2rem 0 0}
+.hero .hint{position:absolute;left:clamp(16px,6vw,96px);bottom:28px;z-index:2;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--muted);display:flex;align-items:center;gap:10px;pointer-events:none}
+.hero .hint svg{width:40px;height:24px}
+
+/* polaroid portrait with paint-reveal */
+.polaroid{position:absolute;right:clamp(24px,9vw,150px);top:20%;z-index:3;background:#fff;padding:12px 12px 46px;box-shadow:0 18px 40px -12px rgba(35,31,32,.35),0 2px 6px rgba(35,31,32,.12);transform:rotate(4deg);width:clamp(180px,19vw,260px)}
+.polaroid .pic{position:relative;aspect-ratio:1;background:#f6f4ee;overflow:hidden;cursor:crosshair;touch-action:none}
+.polaroid img,.polaroid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--muted)}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:90px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,196,106,.65);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* physics stickers */
+.chip{position:absolute;left:0;top:0;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;
+  font-family:var(--mono);font-weight:500;font-size:clamp(.8rem,1.1vw,1rem);padding:.85em 1.3em;border-radius:999px;border:1.5px solid var(--ink);
+  background:var(--paper);color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;text-decoration:none;will-change:transform;
+  box-shadow:0 3px 0 var(--ink)}
+.chip:active{cursor:grabbing}
+.chip.nav{background:var(--brick);color:#fff;font-size:clamp(.95rem,1.3vw,1.15rem);padding:1em 1.6em}
+.chip.nav::after{content:"↗";font-family:var(--sans)}
+.chip.nav:hover{background:var(--brick-2)}
+.chip.olive{background:var(--olive);color:var(--paper)}
+.chip.butter{background:var(--butter)}
+.chip.serif{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.4vw,1.25rem);font-weight:400}
+.chip.donut{width:64px;height:64px;padding:0;border-radius:50%;border:0;box-shadow:none;
+  background:radial-gradient(circle,transparent 0 9px,#7a4a2a 9px 11px,#f29fb7 11px 26px,#d89a5c 26px 30px,transparent 30px)}
+.chip.donut::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff 1.5px,transparent 2px),radial-gradient(circle at 68% 26%,#4F5D2F 1.5px,transparent 2px),radial-gradient(circle at 74% 62%,#fff 1.5px,transparent 2px),radial-gradient(circle at 36% 72%,#BB4430 1.5px,transparent 2px),radial-gradient(circle at 52% 18%,#E9C46A 1.5px,transparent 2px)}
+
+/* ---------- CONTENT ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+section{padding:clamp(80px,10vw,140px) 0}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--brick);display:flex;gap:.8rem;align-items:center;margin-bottom:1.2rem}
+.eyebrow::after{content:"";width:60px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:-.03em;line-height:1;margin:0 0 .4em}
+h2 em{font-weight:400;color:var(--olive)}
+
+.about-lede{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.3;letter-spacing:-.01em;max-width:28ch;margin:0 0 3rem}
+.about-lede em{color:var(--brick)}
+.about-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);border-top:1px solid var(--ink);padding-top:28px}
+.about-cols h3{font-family:var(--mono);font-weight:500;font-size:.85rem;margin:0 0 1rem;color:var(--olive);text-transform:uppercase;letter-spacing:.08em}
+.about-cols p{line-height:1.75;margin:0 0 1em;color:#3d3833}
+
+.band{background:var(--olive);color:var(--paper)}
+.band .eyebrow{color:var(--butter)}
+.band h2 em{color:var(--butter)}
+.band .row p{color:#dcdcc9}
+.band .row .meta{color:#b8bb9c}
+.row{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid currentColor}
+.row:nth-child(even){grid-template-columns:1fr 1.15fr}
+.row:nth-child(even) .media{order:2}
+.row .media{border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:var(--ink);display:grid;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.row:hover .media{transform:rotate(0) scale(1.01)}
+.row .media > *{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+.row .media.light{background:#fff}.row .media.light > *{object-fit:contain}
+.row .media.split{grid-template-columns:1fr 1fr;gap:3px}.row .media.split > *{grid-area:auto}
+.row .num{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--brick)}
+.band .row .num{color:var(--butter)}
+.row h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-.02em;margin:.2em 0 .4em;line-height:1.05}
+.row p{line-height:1.75;margin:0 0 1.2em;max-width:46ch;color:#3d3833}
+.row .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.row .meta span::before{content:"— "}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,12vw,160px);gap:14px}
+.bento figure{margin:0;position:relative;border-radius:6px;overflow:hidden;cursor:zoom-in;background:var(--ink)}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);font-family:var(--mono);font-size:.72rem;padding:.35rem .6rem;border-radius:4px;opacity:0;transform:translateY(6px);transition:.3s}
+.bento figure:hover figcaption{opacity:1;transform:none}
+.b1{grid-column:span 7;grid-row:span 3}.b2{grid-column:span 5;grid-row:span 3}.b3{grid-column:span 5;grid-row:span 2}.b4{grid-column:span 7;grid-row:span 2}
+
+.pinboard{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3vw,40px);margin-top:72px}
+.pin{margin:0;background:#fff;padding:12px 12px 44px;width:clamp(150px,20vw,230px);box-shadow:0 14px 30px -12px rgba(35,31,32,.35);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;position:relative}
+.pin:hover{transform:rotate(0) translateY(-6px) scale(1.04);z-index:2}
+.pin .img{aspect-ratio:3/4;display:grid;place-items:center;background:#faf8f3}
+.pin img{max-height:100%;object-fit:contain}
+.pin figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.pin::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--brick);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.25)}
+
+footer{position:relative;color:var(--paper);background:linear-gradient(rgba(60,71,35,.55),rgba(35,31,32,.85)),url('../assets/web/joshua-pano.jpg') center/cover;padding:clamp(80px,10vw,140px) 0 32px}
+footer h2{color:var(--paper);max-width:14ch}
+footer h2 em{color:var(--butter)}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;font-family:var(--mono);font-size:.75rem;opacity:.8}
+
+[data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+[data-reveal].is-in{opacity:1;transform:none}
+.pin[data-reveal].is-in{transform:rotate(var(--r))}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(35,31,32,.92);display:grid;place-items:center;align-content:center;gap:14px;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:min(1400px,100%);max-height:82vh;border-radius:4px;background:#fff}
+.lightbox p{font-family:var(--serif);font-style:italic;color:var(--paper);margin:0}
+.lightbox-close{position:absolute;top:16px;right:22px;background:none;border:0;color:var(--paper);font-size:2.2rem;cursor:pointer}
+
+@media (max-width:860px){
+  .hero-title{top:30%}
+  .hero-title,.polaroid{pointer-events:none}.polaroid .pic{pointer-events:auto}
+  .polaroid{top:auto;bottom:22%;right:20px;width:150px}
+  .about-cols{grid-template-columns:1fr}
+  .row,.row:nth-child(even){grid-template-columns:1fr}
+  .row:nth-child(even) .media{order:0}
+  .bento{grid-template-columns:1fr 1fr}
+  .b1,.b2,.b3,.b4{grid-column:span 2;grid-row:span 2}
+  .bar .ctrls button:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="logo" href="#top">Patrick<span>.</span></a>
+    <div class="ctrls"><button id="shake">Shake it</button><button id="flip">Flip gravity</button></div>
+  </div>
+
+  <div class="hero-title" id="title-box">
+    <div class="kicker">Field notes of a tinkerer</div>
+    <h1>Hello, I'm<br><em>Patrick!</em></h1>
+    <p>I design and 3D print rockets, build FRC robots, and photograph the night sky. Online I go by MoodyDonut64.</p>
+  </div>
+
+  <figure class="polaroid" id="polaroid">
+    <span class="tape"></span>
+    <div class="pic" id="pic">
+      <img src="../assets/lineArtPortrait.png" alt="Line-art portrait of Patrick">
+      <canvas id="reveal"></canvas>
+    </div>
+    <figcaption>rub to reveal →</figcaption>
+  </figure>
+
+  <!-- stickers become physics bodies -->
+  <div id="stickers">
+    <a class="chip nav" href="#rocketry">Rocketry</a>
+    <a class="chip nav" href="#robotics">Robotics</a>
+    <a class="chip nav" href="#photography">Photography</a>
+    <span class="chip olive">CAD</span>
+    <span class="chip">3D printing</span>
+    <span class="chip butter">FRC</span>
+    <span class="chip serif">astrophotography</span>
+    <span class="chip olive">flight computers</span>
+    <span class="chip">MoodyDonut64</span>
+    <span class="chip butter serif">doodles</span>
+    <span class="chip donut" aria-hidden="true"></span>
+  </div>
+
+  <div class="hint"><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 20 C 12 4, 26 4, 36 12"/><path d="M30 6 L37 12 L29 15"/></svg>grab &amp; throw the stickers · click empty space for donuts</div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>01 · About</div>
+      <p class="about-lede" data-reveal>I'm Patrick. I like to <em>build things</em>, break them, and take good photos of what's left.</p>
+      <div class="about-cols">
+        <div data-reveal><h3>Who I am</h3><p>Hello! I'm Patrick Chou, also known as MoodyDonut64 across various online platforms. I love tinkering with hardware and taking photos in my free time!</p></div>
+        <div data-reveal><h3>Designing</h3><p>Starting with LEGO robotics, I was limited to the parts available. Turning to 3D modeling and CAD, my designs became limited only by my imagination.</p><p>From pencil organizers and phone stands to complex parts for rocketry and robotics, camera mounts, and even biotech research.</p></div>
+        <div data-reveal><h3>Photography</h3><p>Ever since getting my first camera in middle school, I've loved capturing moments. I've learned to shoot stars and nebulae through long-exposure astrophotography, and now film my projects too.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rocketry" class="band">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>02 · Rocketry</div>
+      <h2 data-reveal>Things that <em>go up</em><br>(and come back down).</h2>
+      <div class="rows">
+        <article class="row" data-reveal>
+          <div class="media" style="--r:-1.2deg"><video data-autoplay muted playsinline preload="metadata" poster="../assets/web/launch-329.jpg" src="../assets/web/launch-329.mp4"></video></div>
+          <div><span class="num">No. 01</span><h3>Pickle Rick</h3><p>Custom-designed, 3D-printed rocket that reaches 450 ft with on-board flight computers. It launches and recovers a two-egg payload safely.</p><div class="meta"><span>3D printed</span><span>flight computer</span><span>450 ft</span></div></div>
+        </article>
+        <article class="row" data-reveal>
+          <div class="media split" style="--r:1deg">
+            <video data-autoplay muted playsinline preload="metadata" poster="../assets/web/airbrake-deploy.jpg" src="../assets/web/airbrake-deploy.mp4"></video>
+            <video data-autoplay muted playsinline preload="metadata" poster="../assets/web/airbrake.jpg" src="../assets/web/airbrake.mp4"></video></div>
+          <div><span class="num">No. 02</span><h3>Air Brake</h3><p>Custom-designed, 3D-printed air brake for model rockets that adds drag during ascent for more precise altitude control.</p><div class="meta"><span>mechanism</span><span>altitude control</span></div></div>
+        </article>
+        <article class="row" data-reveal>
+          <div class="media light" style="--r:-.8deg"><img src="../assets/LaunchRelay.png" alt="Wireless launch relay interface" loading="lazy"></div>
+          <div><span class="num">No. 03</span><h3>Wireless Launch Relay</h3><p>Remote launch control through a web-based UI, with watchdog and heartbeat monitoring for safe, reliable operation over long distances.</p><div class="meta"><span>embedded</span><span>web UI</span><span>safety</span></div></div>
+        </article>
+        <article class="row" data-reveal>
+          <div class="media" style="--r:1.2deg"><video data-autoplay muted playsinline preload="metadata" poster="../assets/web/static-fire.jpg" src="../assets/web/static-fire.mp4"></video></div>
+          <div><span class="num">No. 04</span><h3>Static Fire Stand</h3><p>A robust stand for testing airframe integrity and validating ejection systems. It holds the rocket securely during hot-fire tests.</p><div class="meta"><span>test rig</span><span>ground support</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="robotics">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>03 · Robotics &amp; research</div>
+      <h2 data-reveal>Robots, <em>pipes</em>,<br>and tiny channels.</h2>
+      <div class="rows">
+        <article class="row" data-reveal>
+          <div class="media" style="--r:-1deg"><video data-autoplay muted playsinline preload="metadata" poster="../assets/web/doppleganger.jpg" src="../assets/web/doppleganger.mp4"></video></div>
+          <div><span class="num">2024</span><h3>Dopplëganger</h3><p>FRC robot that shoots foam rings both autonomously and under teleoperation. Worked on design, fabrication, and programming.</p><div class="meta"><span>design</span><span>fabrication</span><span>programming</span></div></div>
+        </article>
+        <article class="row" data-reveal>
+          <div class="media" style="--r:1deg"><iframe src="https://www.youtube-nocookie.com/embed/BdBHYb3ZArI" title="Fish. robot video" loading="lazy" style="border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          <div><span class="num">2025</span><h3>Fish.</h3><p>FRC robot that navigates obstacles and manipulates PVC pipe segments. Worked on the climbing mechanism, end effector, and wiring.</p><div class="meta"><span>climber</span><span>end effector</span><span>wiring</span></div></div>
+        </article>
+        <article class="row" data-reveal>
+          <div class="media light" style="--r:-.6deg"><img src="../assets/microFluidic.png" alt="Microfluidic analyzer output" loading="lazy"></div>
+          <div><span class="num">Research</span><h3>Microfluidic Device Analyzer</h3><p>A script that simulates and verifies microfluidic mixing devices from STL files of the mixer.</p><div class="meta"><span>biotech</span><span>simulation</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="photography" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>04 · The artsy side</div>
+      <h2 data-reveal>Photos &amp; <em>doodles</em>.</h2>
+      <div class="bento">
+        <figure class="b1" data-lightbox data-caption="Orion Nebula, long-exposure astrophotography" data-reveal><img src="../assets/web/orion.jpg" alt="Orion Nebula" loading="lazy"><figcaption>Orion Nebula</figcaption></figure>
+        <figure class="b2" data-lightbox data-caption="Fish. in action at the Central Valley Regional" data-reveal><img src="../assets/web/fish-red.jpg" alt="Fish. robot at competition" loading="lazy"><figcaption>Fish. @ Central Valley Regional</figcaption></figure>
+        <figure class="b3" data-lightbox data-caption="The Moon, from my backyard" data-reveal><img src="../assets/web/moon.jpg" alt="The Moon" loading="lazy"><figcaption>The Moon, from my backyard</figcaption></figure>
+        <figure class="b4" data-lightbox data-caption="Sunset at Joshua Tree" data-reveal><img src="../assets/web/joshua-sunset.jpg" alt="Sunset at Joshua Tree" loading="lazy"><figcaption>Sunset at Joshua Tree</figcaption></figure>
+      </div>
+      <div class="pinboard">
+        <figure class="pin" style="--r:-4deg" data-lightbox data-caption="Oh Chute" data-reveal><div class="img"><img src="../assets/OhChute.png" alt="Oh Chute doodle" loading="lazy"></div><figcaption>Oh Chute</figcaption></figure>
+        <figure class="pin" style="--r:3deg" data-lightbox data-caption="Space Chillis" data-reveal><div class="img"><img src="../assets/SpaceChillis.png" alt="Space Chillis doodle" loading="lazy"></div><figcaption>Space Chillis</figcaption></figure>
+        <figure class="pin" style="--r:-2deg" data-lightbox data-caption="Bendy Boi" data-reveal><div class="img"><img src="../assets/BendyBoi.png" alt="Bendy Boi doodle" loading="lazy"></div><figcaption>Bendy Boi</figcaption></figure>
+        <figure class="pin" style="--r:5deg" data-lightbox data-caption="“The Incident”" data-reveal><div class="img"><img src="../assets/TheIncident.png" alt="The Incident doodle" loading="lazy"></div><figcaption>“The Incident”</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Thanks for <em>stopping by</em>.</h2>
+    <a class="mono" href="#top" style="color:var(--butter)">Back to the playground ↑</a>
+    <div class="fine"><span>© 2026 Patrick Chou · MoodyDonut64</span><span>Joshua Tree, 2023</span></div>
+  </div>
+</footer>
+
+<script src="vendor/matter.min.js"></script>
+<script type="module">
+import { reduceMotion } from './common.js';
+const { Engine, Bodies, Body, Composite, Constraint } = Matter;
+
+const hero = document.querySelector('.hero');
+const engine = Engine.create({ gravity: { y: 1 } });
+const world = engine.world;
+let statics = [];
+const things = []; // { el, body, w, h }
+
+function buildStatics() {
+  statics.forEach(b => Composite.remove(world, b)); statics = [];
+  const W = hero.offsetWidth, H = hero.offsetHeight, T = 200;
+  const hr = hero.getBoundingClientRect();
+  const rectOf = el => { const r = el.getBoundingClientRect(); return { x: r.left - hr.left + r.width / 2, y: r.top - hr.top + r.height / 2, w: r.width, h: r.height }; };
+  const t = rectOf(document.querySelector('.hero h1'));
+  const p = rectOf(document.getElementById('polaroid'));
+  statics = [
+    Bodies.rectangle(W / 2, H + T / 2, W * 3, T, { isStatic: true }),            // floor
+    Bodies.rectangle(-T / 2, H / 2, T, H * 4, { isStatic: true }),              // left
+    Bodies.rectangle(W + T / 2, H / 2, T, H * 4, { isStatic: true }),           // right
+    Bodies.rectangle(W / 2, -H * 1.2, W * 3, T, { isStatic: true }),            // ceiling (high, so stickers can drop in)
+    Bodies.rectangle(p.x, p.y, p.w * .92, p.h * .95, { isStatic: true, angle: 4 * Math.PI / 180 }),
+  ];
+  // on wide screens stickers can land on the headline; on phones they fall past it to the floor
+  if (W > 860) statics.push(Bodies.rectangle(t.x, t.y, t.w, t.h * .92, { isStatic: true, chamfer: { radius: 20 } }));
+  Composite.add(world, statics);
+}
+
+function addThing(el, x, y) {
+  const w = el.offsetWidth, h = el.offsetHeight;
+  const round = el.classList.contains('donut');
+  const body = round
+    ? Bodies.circle(x, y, w / 2, { restitution: .6, friction: .05, density: .002 })
+    : Bodies.rectangle(x, y, w, h, { chamfer: { radius: h / 2 - 1 }, restitution: .45, friction: .2, frictionAir: .012, density: .0016 });
+  Body.setAngle(body, (Math.random() - .5) * .8);
+  Composite.add(world, body);
+  things.push({ el, body, w, h });
+  bindDrag(el, body);
+}
+
+/* drag + fling with a spring constraint; a short tap on a nav sticker navigates */
+let active = null;
+function bindDrag(el, body) {
+  el.addEventListener('click', e => e.preventDefault());
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); el.setPointerCapture(e.pointerId);
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const local = { x: x - body.position.x, y: y - body.position.y };
+    // rotate the grab offset into body space
+    const c = Math.cos(-body.angle), s = Math.sin(-body.angle);
+    const pointB = { x: local.x * c - local.y * s, y: local.x * s + local.y * c };
+    const con = Constraint.create({ pointA: { x, y }, bodyB: body, pointB, stiffness: .12, damping: .08, length: 0 });
+    Composite.add(world, con);
+    active = { con, el, sx: e.clientX, sy: e.clientY, t: performance.now() };
+  });
+  el.addEventListener('pointermove', e => {
+    if (!active || active.el !== el) return;
+    const r = hero.getBoundingClientRect();
+    active.con.pointA = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+  const end = e => {
+    if (!active || active.el !== el) return;
+    Composite.remove(world, active.con);
+    const moved = Math.hypot(e.clientX - active.sx, e.clientY - active.sy);
+    if (e.type === 'pointerup' && moved < 6 && performance.now() - active.t < 350 && el.getAttribute('href')) {
+      document.querySelector(el.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    }
+    active = null;
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+function init() {
+  buildStatics();
+  const W = hero.offsetWidth;
+  [...document.querySelectorAll('#stickers .chip')].forEach((el, i) => {
+    addThing(el, W * (.15 + Math.random() * .7), -60 - i * 70);
+  });
+}
+
+// spawn donuts on empty clicks
+let donuts = 0;
+hero.addEventListener('pointerdown', e => {
+  if (e.target.closest('.chip,.polaroid,a,button,.hero-title p')) return;
+  if (donuts >= 25) return;
+  const r = hero.getBoundingClientRect();
+  const el = document.createElement('span'); el.className = 'chip donut'; el.setAttribute('aria-hidden', 'true');
+  document.getElementById('stickers').appendChild(el);
+  addThing(el, e.clientX - r.left, e.clientY - r.top);
+  donuts++;
+});
+
+document.getElementById('shake').addEventListener('click', () => {
+  things.forEach(({ body }) => Body.setVelocity(body, { x: (Math.random() - .5) * 30, y: -12 - Math.random() * 18 }));
+});
+document.getElementById('flip').addEventListener('click', e => {
+  engine.gravity.y *= -1;
+  e.target.textContent = engine.gravity.y > 0 ? 'Flip gravity' : 'Restore gravity';
+  // ceiling becomes reachable: bring it down to the top edge while flipped
+  const ceil = statics[3]; // floor, left, right, ceiling, ...
+  Body.setPosition(ceil, { x: ceil.position.x, y: engine.gravity.y > 0 ? -hero.offsetHeight * 1.2 : -100 });
+});
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(32, now - last); last = now;
+  Engine.update(engine, dt);
+  for (const t of things) {
+    const { x, y } = t.body.position;
+    t.el.style.transform = `translate(${x - t.w / 2}px, ${y - t.h / 2}px) rotate(${t.body.angle}rad)`;
+  }
+  requestAnimationFrame(tick);
+}
+
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(buildStatics, 150); });
+
+document.fonts.ready.then(() => {
+  init();
+  if (reduceMotion) { for (let i = 0; i < 400; i++) Engine.update(engine, 16); }
+  requestAnimationFrame(tick);
+});
+
+/* paint-to-reveal portrait: brush strokes uncover the photo, then slowly fade */
+const pic = document.getElementById('pic'), rc = document.getElementById('reveal'), rctx = rc.getContext('2d');
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const photo = new Image(); photo.src = '../assets/SeniorPortrait.png';
+const S = 500; rc.width = rc.height = mask.width = mask.height = S;
+let lastP = null;
+pic.addEventListener('pointermove', e => {
+  const r = pic.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * S, y = (e.clientY - r.top) / r.height * S;
+  mctx.globalCompositeOperation = 'source-over'; mctx.strokeStyle = '#fff'; mctx.lineCap = 'round'; mctx.lineWidth = 70;
+  mctx.beginPath(); mctx.moveTo(lastP ? lastP.x : x, lastP ? lastP.y : y); mctx.lineTo(x, y); mctx.stroke();
+  lastP = { x, y };
+});
+pic.addEventListener('pointerleave', () => lastP = null);
+(function paint() {
+  mctx.globalCompositeOperation = 'destination-out'; mctx.fillStyle = 'rgba(0,0,0,.015)'; mctx.fillRect(0, 0, S, S);
+  rctx.globalCompositeOperation = 'source-over'; rctx.clearRect(0, 0, S, S); rctx.drawImage(mask, 0, 0);
+  if (photo.complete) { rctx.globalCompositeOperation = 'source-in'; rctx.drawImage(photo, 0, 0, S, S); }
+  requestAnimationFrame(paint);
+})();
+</script>
+</body>
+</html>
