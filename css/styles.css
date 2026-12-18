@@ -1,5 +1,5 @@
 /* =========================================================
-   Patrick Chou — portfolio
+   Patrick Chou, portfolio
    Palette: black · graphite · white · lime
    ========================================================= */
 
@@ -253,7 +253,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 700; lette
 .awards span { color: var(--ink-2); font-size: .95rem; }
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
 
-/* Galleries — native scroll-snap */
+/* Galleries: native scroll-snap */
 .gallery { position: relative; }
 .gallery-track {
     display: flex;
@@ -266,7 +266,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 700; lette
 }
 .gallery-track::-webkit-scrollbar { display: none; }
 .gallery figure { flex: 0 0 min(100%, 820px); margin: 0; scroll-snap-align: start; }
-.gallery img { width: 100%; height: clamp(260px, 50vw, 520px); object-fit: cover; display: block; border-radius: var(--radius); background: var(--panel-2); }
+.gallery img { width: 100%; height: clamp(260px, 50vw, 520px); object-fit: contain; display: block; border-radius: var(--radius); background: var(--panel-2); }
 .doodles figure { flex-basis: min(80%, 420px); }
 .doodles img { object-fit: contain; background: var(--ink); height: clamp(240px, 36vw, 380px); }
 .gallery figcaption { font: 13px var(--mono); color: var(--muted); margin-top: 10px; padding-left: 4px; }
