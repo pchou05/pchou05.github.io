@@ -4,328 +4,361 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patrick Chou</title>
+    <meta name="description" content="Patrick Chou: engineering student at San Jose State building rockets, robots and medical devices, and photographing the night sky.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="css/styles.css">
-    
-    <!-- Preload critical images -->
     <link rel="preload" as="fetch" href="assets/boids-points.bin" crossorigin>
-    <link rel="preload" as="image" href="assets/orion nebula-1-1-1.jpg">
-    <link rel="preload" as="image" href="assets/OhChute.png">
 </head>
 <body>
 
-    <div class="hero boids-hero" id="hero">
+    <header class="site-nav" id="site-nav">
+        <a class="brand" href="#hero">patrick<span>.</span>chou</a>
+        <nav aria-label="Main">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#awards">Awards</a>
+            <a href="#photography">Photos</a>
+            <a href="#contact" class="nav-cta">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
         <canvas id="boids-canvas" role="img" aria-label="Particle portrait of Patrick. Move the pointer through it to scatter the particles into a flock; click to scatter a burst."></canvas>
-        <div class="boids-copy">
+        <div class="hero-copy">
             <h1 id="hero-title" aria-label="Hello, I'm Patrick!"></h1>
-            <p>I tinker with hardware &mdash; rockets, robots, camera rigs &mdash; and photograph the night sky.</p>
-            <nav class="boids-links" aria-label="Jump to section">
+            <p>Engineering student who builds rockets, robots and medical devices &mdash; and photographs the night sky.</p>
+            <ul class="hero-facts">
+                <li><span>Now</span> Product Development Co-Op, Neptune Medical</li>
+                <li><span>Studying</span> Interdisciplinary Engineering, San Jos&eacute; State &rsquo;29</li>
+            </ul>
+            <nav class="hero-links" aria-label="Jump to section">
                 <a href="#rocketry">Rocketry</a>
                 <a href="#robotics">Robotics</a>
                 <a href="#photography">Photography</a>
             </nav>
         </div>
-        <div class="boids-hint" id="boids-hint">move through the portrait &middot; click to scatter</div>
-    </div>
+        <div class="hero-hint" id="boids-hint">move through the portrait &middot; click to scatter</div>
+    </section>
 
-    <section class="about-me" id="about" style="background-color: #F4F7F5;">
-        <div class="card-container">
-            <!-- Card 1 -->
-            <div class="info-card">
-                <h3>Who I Am</h3>
-                <p>
-                    Hello! I'm Patrick Chou, also known as MoodyDonut64 across various online platforms. I love tinkering with hardware and taking photos in my free time!
-                </p>
+    <main>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section about" id="about">
+        <div class="wrap about-grid">
+            <div class="reveal">
+                <p class="label">About</p>
+                <h2>Hardware tinkerer, CAD nerd, night-sky photographer.</h2>
             </div>
-    
-            <!-- Card 2 -->
-            <div class="info-card">
-                <h3>Designing</h3>
-                <p>
-                    Starting with LEGO robotics, I was limited to the parts available and the physical limitations of LEGO. Turning to the world of 3D modeling and CAD, I was able to create designs limited only by my imagination.
-                </p>
-                <p>
-                    Starting with designing simple things like pencil organizers and phone stands, I have now designed and 3D printed complex parts for rocketry and robotics projects.
-                </p>
-                <p>
-                    Since then, I have expanded out to not only robotics and rocketry but also photography equipment such as camera mounts and accessories. I have used my knowledge of CAD for biotech research.
-                </p>
+            <div class="about-text reveal">
+                <p>I'm Patrick Chou &mdash; MoodyDonut64 most places online. I started with LEGO robotics, outgrew the parts bin, and moved into CAD and 3D printing so the only limit was my imagination.</p>
+                <p>Since then I've designed and printed flight hardware for rockets, mechanisms for 115&nbsp;lb competition robots, camera rigs, and microfluidic devices for biotech research. Today I build benchtop test systems for medical device prototypes.</p>
+                <p>Away from the bench I take long-exposure photos of stars and nebulae, and I danced ballet for 15 years.</p>
             </div>
-    
-            <!-- Card 3 -->
-            <div class="info-card">
-                <h3>Photography</h3>
-                <p>
-                    Ever since getting my first camera in middle school, I have loved capturing moments and scenes through photography. I have learned to capture the stars and nebulae through long exposure photography. I have also ventured into videography to capture my projects.
-                </p>
+        </div>
+        <div class="wrap"><div class="stats reveal">
+            <div><strong>5</strong><span>FRC regionals driven</span></div>
+            <div><strong>15&nbsp;yrs</strong><span>of ballet</span></div>
+            <div><strong>450&nbsp;ft</strong><span>Pickle Rick apogee</span></div>
+            <div><strong>4</strong><span>languages spoken</span></div>
+        </div></div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="section" id="experience">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="label">Experience</p>
+                <h2>Where I've built things</h2>
+            </div>
+            <ol class="timeline">
+                <li class="reveal current">
+                    <div class="when">Jun 2025 &ndash; now</div>
+                    <div class="what">
+                        <h3>Product Development Co-Op <span>@ Neptune Medical</span></h3>
+                        <p class="where">Burlingame, CA</p>
+                        <ul>
+                            <li>Developed benchtop tests to benchmark prototypes using computer vision and proprietary shape sensors</li>
+                            <li>Designed seals that hold against flexible geometries</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Jun 2024 &ndash; Jun 2025</div>
+                    <div class="what">
+                        <h3>Systems Lead &amp; Co-Founder <span>@ Space Pickles Rocketry</span></h3>
+                        <p class="where">Fremont, CA</p>
+                        <ul>
+                            <li>Led engineering for active control surfaces, avionics and flight computers</li>
+                            <li>Wrote GPS &amp; IMU-based localization in C++</li>
+                            <li>Led 10 students in a national rocketry challenge; built static test stands</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Jun 2024 &ndash; Jun 2025</div>
+                    <div class="what">
+                        <h3>Harness Wiring &amp; Composites Intern <span>@ Spartan Electric Racing</span></h3>
+                        <p class="where">San Jos&eacute;, CA</p>
+                        <ul>
+                            <li>Designed and sourced components for the car's wiring harness</li>
+                            <li>Manufactured aerodynamic components out of carbon fiber</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Jun 2024 &ndash; Jun 2025</div>
+                    <div class="what">
+                        <h3>Mechanical &amp; Systems Member <span>@ 6036 Peninsula Robotics</span></h3>
+                        <p class="where">Palo Alto, CA &middot; FIRST Robotics Competition</p>
+                        <ul>
+                            <li>Designed and built 115&nbsp;lb competition robots</li>
+                            <li>Pit crew &mdash; responsible for fixing every part of the robot at events</li>
+                            <li>Trained younger members in building and CAD</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Jun &ndash; Aug 2024</div>
+                    <div class="what">
+                        <h3>Research Intern <span>@ DeSimone Lab, Stanford</span></h3>
+                        <p class="where">Stanford, CA</p>
+                        <ul>
+                            <li>Prototyped a circulating tumor cell separation device with resin 3D printing &mdash; an approach unexplored in the literature</li>
+                            <li>Optimized print parameters for accuracy; built design tools for passive microfluidic mixers</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Aug 2022 &ndash; Jun 2024</div>
+                    <div class="what">
+                        <h3>Hardware Lead &amp; Driver <span>@ 9114 Rotationaries</span></h3>
+                        <p class="where">Fremont, CA &middot; FIRST Robotics Competition</p>
+                        <ul>
+                            <li>Led design and maintenance of competition robots; mentored 10+ members in CAD</li>
+                            <li>Drove at 5 regionals and managed a 7-person pit crew &mdash; semi-finalist at San Francisco &amp; Idaho</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">Feb &ndash; May 2022</div>
+                    <div class="what">
+                        <h3>Research Assistant <span>@ STEM Education Research</span></h3>
+                        <p class="where">Supervised by Prof. Thomas Remington, Harvard Government Dept.</p>
+                        <ul>
+                            <li>Synthesized results across STEM education studies for <a href="https://doi.org/10.1111/ijtd.12302" target="_blank" rel="noopener">&ldquo;Experiential learning through STEM&rdquo;</a> &mdash; acknowledged in the publication</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <div class="when">2021 &ndash; 2024</div>
+                    <div class="what">
+                        <h3>Earlier teams</h3>
+                        <ul>
+                            <li><strong>7591 Symmetry (FTC)</strong> &mdash; built a custom swerve / omni-directional drivetrain; 4th at Santa Clara Qualifiers</li>
+                            <li><strong>American High Science Olympiad</strong> &mdash; Robot Tour, Detector Building, Codebusters, Fermi Questions, Bridge</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+            <div class="edu reveal">
+                <div><span class="label">Education</span></div>
+                <div><strong>San Jos&eacute; State University</strong><span>Interdisciplinary Engineering &middot; class of 2029</span></div>
+                <div><strong>American High School</strong><span>Fremont, CA &middot; class of 2025</span></div>
             </div>
         </div>
     </section>
 
+    <!-- ========== PROJECTS ========== -->
+    <section class="section" id="projects">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="label">Projects</p>
+                <h2>Things that fly, drive and flow</h2>
+            </div>
+
+            <h3 class="group" id="rocketry">Rocketry</h3>
+            <div class="cards two">
+                <article class="card reveal">
+                    <div class="media contain"><img src="assets/PickleRick.png" alt="Pickle Rick rocket" loading="lazy"></div>
+                    <div class="body">
+                        <h4>Pickle Rick</h4>
+                        <p>Custom-designed, 3D-printed rocket that reaches 450&nbsp;ft with on-board flight computers, and launches and recovers a two-egg payload safely.</p>
+                        <ul class="tags"><li>3D printing</li><li>Avionics</li><li>Recovery</li></ul>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="media"><video data-autoplay muted loop playsinline preload="none" poster="assets/AirBrake.png"><source src="assets/AirBrakeVid.mp4" type="video/mp4"></video></div>
+                    <div class="body">
+                        <h4>Air Brake</h4>
+                        <p>Active air brakes that deploy during ascent to add drag, giving the rocket controlled altitude instead of overshooting the target.</p>
+                        <ul class="tags"><li>Control surfaces</li><li>C++</li><li>CAD</li></ul>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="media contain"><img src="assets/LaunchRelay.png" alt="Wireless launch relay hardware" loading="lazy"></div>
+                    <div class="body">
+                        <h4>Wireless Launch Relay</h4>
+                        <p>Remote ignition and launch control through a web UI, with watchdog and heartbeat monitoring so it stays safe over long distances.</p>
+                        <ul class="tags"><li>Embedded</li><li>Web UI</li><li>Safety</li></ul>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="media"><video data-autoplay muted loop playsinline preload="none"><source src="assets/staticFire.mov" type="video/mp4"></video></div>
+                    <div class="body">
+                        <h4>Static Fire Stand</h4>
+                        <p>A rigid stand that holds the rocket during hot-fire tests to check airframe integrity and validate the ejection system.</p>
+                        <ul class="tags"><li>Test rigs</li><li>Fabrication</li></ul>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="group" id="robotics">Robotics</h3>
+            <div class="cards two">
+                <article class="card reveal">
+                    <div class="media"><video data-autoplay muted loop playsinline preload="none"><source src="assets/Doppleganger.mov" type="video/mp4"></video></div>
+                    <div class="body">
+                        <h4>Dopplëganger</h4>
+                        <p>2024 FRC robot that shoots foam rings both autonomously and under driver control. Worked on design, fabrication and programming.</p>
+                        <ul class="tags"><li>FRC 2024</li><li>Mechanisms</li><li>Programming</li></ul>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="media"><iframe src="https://www.youtube-nocookie.com/embed/BdBHYb3ZArI" title="Fish. robot reveal video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <div class="body">
+                        <h4>Fish.</h4>
+                        <p>2025 FRC robot that navigates obstacles and manipulates PVC pipe segments. Worked on the climber, end effector and wiring.</p>
+                        <ul class="tags"><li>FRC 2025</li><li>Climber</li><li>Wiring</li></ul>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="group" id="research">Research &amp; tools</h3>
+            <div class="cards">
+                <article class="card reveal">
+                    <div class="media"><img src="assets/microFluidic.png" alt="Microfluidic mixer analysis tool" loading="lazy"></div>
+                    <div class="body">
+                        <h4>Microfluidic Device Analyzer</h4>
+                        <p>A script that takes STL files of a microfluidic mixer and simulates them to verify mixing performance &mdash; built alongside my work at the DeSimone Lab.</p>
+                        <ul class="tags"><li>Python</li><li>Simulation</li><li>Biotech</li></ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AWARDS & SKILLS ========== -->
+    <section class="section" id="awards">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="label">Awards</p>
+                <h2>Recognition</h2>
+            </div>
+            <ul class="awards">
+                <li class="reveal"><strong>Semi-finalist</strong><span>FRC San Francisco, Canadian Pacific, Fresno &amp; Idaho Regionals &mdash; top 10 of 40+ teams</span></li>
+                <li class="reveal"><strong>Control Award</strong><span>FTC Sunnyvale &amp; Santa Clara Qualifiers &mdash; innovative use of advanced sensors</span></li>
+                <li class="reveal"><strong>2nd place</strong><span>Founders Inc. Silly Robot Competition &mdash; a 6-DoF robot that plays slap hand</span></li>
+                <li class="reveal"><strong>1st place</strong><span>School Astrophotography Award, judged by astrophotography experts</span></li>
+                <li class="reveal"><strong>2nd place</strong><span>Robot Tour, Science Olympiad Mira Loma Invitational &mdash; most accurate maze-solving robot</span></li>
+                <li class="reveal"><strong>3rd place</strong><span>Science Olympiad NorCal Regionals, among 40+ teams</span></li>
+                <li class="reveal"><strong>3rd place</strong><span>Alameda County Science &amp; Engineering Fair &mdash; wireless outdoor fire detector</span></li>
+            </ul>
+
+            <div class="skills reveal" id="skills">
+                <div>
+                    <p class="label">Code</p>
+                    <ul class="tags big"><li>C++</li><li>Python</li><li>Java</li></ul>
+                </div>
+                <div>
+                    <p class="label">CAD / CAM</p>
+                    <ul class="tags big"><li>Fusion 360</li><li>Onshape</li><li>SolidWorks</li><li>CAM &amp; CAS</li></ul>
+                </div>
+                <div>
+                    <p class="label">Making</p>
+                    <ul class="tags big"><li>FDM &amp; SLS printing</li><li>Resin printing</li><li>Carbon fiber</li><li>Wiring harnesses</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PHOTOGRAPHY ========== -->
+    <section class="section" id="photography">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="label">Photography &amp; doodles</p>
+                <h2>My artsy side</h2>
+            </div>
+
+            <div class="gallery reveal" data-gallery>
+                <div class="gallery-track" tabindex="0" aria-label="Photos">
+                    <figure><img src="assets/orion nebula-1-1-1.jpg" alt="Orion Nebula" loading="lazy"><figcaption>Orion Nebula, long-exposure astrophotography</figcaption></figure>
+                    <figure><img src="assets/MoonHighRes.jpg" alt="The Moon in high resolution" loading="lazy"><figcaption>The Moon, from my backyard</figcaption></figure>
+                    <figure><img src="assets/JoshuaSunset.jpg" alt="Sunset at Joshua Tree" loading="lazy"><figcaption>Sunset at Joshua Tree</figcaption></figure>
+                    <figure><img src="assets/FishRed.png" alt="Robot Fish. competing" loading="lazy"><figcaption>Fish. in action at Central Valley Regional</figcaption></figure>
+                </div>
+                <div class="gallery-controls">
+                    <button type="button" class="prev" aria-label="Previous photo">&larr;</button>
+                    <button type="button" class="next" aria-label="Next photo">&rarr;</button>
+                </div>
+            </div>
+
+            <h3 class="group">Doodles</h3>
+            <div class="gallery doodles reveal" data-gallery>
+                <div class="gallery-track" tabindex="0" aria-label="Doodles">
+                    <figure><img src="assets/OhChute.png" alt="Doodle: Oh Chute" loading="lazy"><figcaption>Oh Chute</figcaption></figure>
+                    <figure><img src="assets/SpaceChillis.png" alt="Doodle: Space Chillis" loading="lazy"><figcaption>Space Chillis</figcaption></figure>
+                    <figure><img src="assets/BendyBoi.png" alt="Doodle: Bendy Boi" loading="lazy"><figcaption>Bendy Boi</figcaption></figure>
+                    <figure><img src="assets/TheIncident.png" alt="Doodle: The Incident" loading="lazy"><figcaption>&ldquo;The Incident&rdquo;</figcaption></figure>
+                </div>
+                <div class="gallery-controls">
+                    <button type="button" class="prev" aria-label="Previous doodle">&larr;</button>
+                    <button type="button" class="next" aria-label="Next doodle">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BEYOND ========== -->
+    <section class="section" id="beyond">
+        <div class="wrap beyond">
+            <div class="reveal">
+                <p class="label">Off the bench</p>
+                <h2>Ballet &amp; languages</h2>
+            </div>
+            <div class="beyond-card reveal">
+                <h3>Ballet</h3>
+                <p>15 years of dance with Ballet Petit and Oakland Ballet Company &mdash; one of only four male dancers to join Ballet Petit's Junior Company in its 45-year history.</p>
+            </div>
+            <div class="beyond-card reveal">
+                <h3>Languages</h3>
+                <p><strong>Fluent:</strong> English, Mandarin Chinese<br><strong>Conversational:</strong> Taiwanese, Spanish</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section contact" id="contact">
+        <div class="wrap reveal">
+            <p class="label">Contact</p>
+            <h2>Building something? Let's talk.</h2>
+            <p class="contact-email"><a href="mailto:PatrickChou3.14@gmail.com">PatrickChou3.14@gmail.com</a></p>
+            <div class="hero-links">
+                <a href="mailto:PatrickChou3.14@gmail.com">Email me</a>
+                <a href="https://github.com/pchou05" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Patrick Chou &middot; Fremont, CA</p>
+        <a href="#hero">Back to top &uarr;</a>
+    </footer>
+
     <script type="module" src="js/init.js"></script>
-    <header>
-        <h1 id = "robotics" style="text-align: center; justify-content: center; background-color: var(--primary-green);">Robotics Work</h1>
-    </header>
-    <div class="container">
-        <div class="card">
-            <video width="100%" height="250" autoplay muted loop loading="lazy">
-                <source src="assets/Doppleganger.mov" type="video/mp4" >
-                Your browser does not support the video tag.
-            </video>
-            <h2>Dopplëganger</h2>
-            <p>Robot designed for the 2024 FRC season, capable of shooting foam rings both autonomously and via teleoperation. Worked on design, fabrication, and programming.</p>
-        </div>
-        <div class="card">
-            <iframe width="100%" height="250" src="https://www.youtube.com/embed/BdBHYb3ZArI?si=purTU0sHTGLLSI7S&autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-            <h2>Fish.</h2>
-            <p> Robot designed for 2025 FRC season, capable of navigating through obstacles and manipulating PVC pipes segments. Worked on climbing mechanism, end effector and wiring.
-            </p>
-        </div>
-    </div>
-    <header>
-        <h1 id = "rocketry" style="text-align: center; justify-content: center; background-color: var(--primary-green);">Rocketry Work</h1>
-    </header>
-    <div class="container">
-        <div class="card">
-            <img width="100%" height="auto" src="assets/PickleRick.png" alt="Pickle Rick" loading="lazy">
-            <video width="100%" height="150" src="assets/3.29 launch.mov" autoplay muted loop loading="lazy"></video>
-            <h2>Pickle Rick</h2>
-            <p>Custom designed and 3D printed rocket capable of reaching 450 ft featuring on board flight computers. Capable of laucnhing and recovering 2 egg payload safely.
-            </p>
-        </div>
-        <div class="card">
-            <div style="text-align: center;">
-                    <video width="100%" height="250" autoplay muted loop loading="lazy">
-                        <source src="assets/AirBreakDeployment.mov" type="video/mp4">
-                    </video>
-                    <video width="100%" height="250" autoplay muted loop loading="lazy">
-                        <source src="assets/AirBrakeVid.mp4" type="video/mp4">
-                    </video>
-            </div>
-            <h2>Air Brake</h2>
-            <p>Custom designed and 3D printed air brake system for model rockets. Designed to increase drag during asscent, allowing for a more controlled altitude control.</p>
-        </div>
-        <div class="card">
-            <img width="100%" height="auto" src="assets/LaunchRelay.png" alt="Launch Relay" loading="lazy">
-            <h2>Wireless Launch Relay</h2>
-            <p>Remote detonation and launch control of model rockets through a web-based UI, featuring watchdog and heartbeat monitoring to ensure safe and reliable operation over long distances.</p>
-        </div>
-        <div class="card">
-            <video width="100%" height="200" src="assets/staticFire.mov" autoplay muted loop loading="lazy"></video>
-            <h2>Static Fire Stand</h2>
-            <p>A robust stand designed to test the structural integrity of the airframe and validate ejection systems. It securely holds the rocket during hot fire tests, ensuring accurate and reliable performance assessments.</p>
-        </div>
-        
-    </div>
-    <header>
-        <h1 id="other-engineering" style="text-align: center; justify-content: center; background-color: var(--primary-green);">Other Work</h1>
-    </header>
-    <div class="container">
-        <div class="card">
-            <img width="100%" height="auto" src="assets/microFluidic.png" alt="Microfluidic Tool" loading="lazy">
-            <h2>Microfludic Device Analyzer</h2>
-            <p>Developed a script to simulate and verify microfludic mixing devices given an input of stls of the mixer. </p>
-        </div>
-    </div>
-    <header>
-        <h1 id = "photography" style="text-align: center; background-color: var(--primary-green); padding: 20px; color: white; font-family: 'Fira Code';">
-            My Artsy Side
-        </h1>
-    </header>
-    <h3 style="text-align: center; background-color: var(--primary-green); padding: 5px; color: white; font-family: 'Fira Code';">
-        My Photos
-    </h3>
-    <!-- First Carousel: Photography -->
-    <div id="photo-carousel" class="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="assets/orion nebula-1-1-1.jpg" alt="Photo 1" loading="eager">
-                <div class="carousel-caption">
-                    <p>Orion Nebula captured through long exposure astrophotography</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/MoonHighRes.jpg" alt="Photo 2" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>High-resolution photo of the Moon captured from my backyard</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/JoshuaSunset.jpg" alt="Photo 3" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>Sunset at Joshua Tree</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/FishRed.png" alt="Photo 4" style="height: 400px; width: auto; object-fit: cover; display: block; margin: 0 auto;" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>Fish. in action @ Central Valley Regional Competition</p>
-                </div>
-            </div>
-        </div>
-        <button class="carousel-control prev" onclick="prevSlidePhoto()">&#10094;</button>
-        <button class="carousel-control next" onclick="nextSlidePhoto()">&#10095;</button>
-    </div>
-
-    <!-- Second Carousel: Doodles -->
-    <div>
-        <h3 style="text-align: center; background-color: var(--primary-green); padding: 5px; color: white; font-family: 'Fira Code';">
-            My Doodles
-        </h3>
-    </div>
-    <div id="doodles-carousel" class="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="assets/OhChute.png" alt="Doodle 1" style="height: 380px; object-fit: contain;" loading="eager">
-                <p>Oh Chute</p>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/SpaceChillis.png" alt="Doodle 2" style="height: 350px; object-fit: contain;" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>Space Chillis</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/BendyBoi.png" alt="Doodle 3" style="height: 350px; object-fit: contain;" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>Bendy Boi</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img data-src="assets/TheIncident.png" alt="Doodle 4" style="height: 400px; width: auto; object-fit: cover; display: block; margin: 0 auto;" loading="lazy" class="lazy-load">
-                <div class="carousel-caption">
-                    <p>"The Incident"</p>
-                </div>
-            </div>
-        </div>
-        <button class="carousel-control prev" onclick="prevSlideDoodles()">&#10094;</button>
-        <button class="carousel-control next" onclick="nextSlideDoodles()">&#10095;</button>
-    </div>
-
-    <script>
-        // Lazy loading function for carousel images
-        function lazyLoadImage(img) {
-            if (img.dataset.src && !img.src) {
-                img.src = img.dataset.src;
-                img.removeAttribute('data-src');
-                img.classList.remove('lazy-load');
-            }
-        }
-
-        // Preload adjacent carousel images
-        function preloadAdjacentImages(carouselId, currentIndex) {
-            const carousel = document.getElementById(carouselId);
-            const items = carousel.querySelectorAll('.carousel-item');
-            const totalSlides = items.length;
-            
-            // Preload next image
-            const nextIndex = (currentIndex + 1) % totalSlides;
-            const nextImg = items[nextIndex].querySelector('img.lazy-load');
-            if (nextImg) {
-                lazyLoadImage(nextImg);
-            }
-            
-            // Preload previous image
-            const prevIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-            const prevImg = items[prevIndex].querySelector('img.lazy-load');
-            if (prevImg) {
-                lazyLoadImage(prevImg);
-            }
-        }
-
-        // Photo Carousel Controls
-        let currentIndexPhoto = 0;
-        let autoRotateIntervalPhoto = setInterval(nextSlidePhoto, 3000);
-
-        const carouselPhoto = document.getElementById('photo-carousel');
-        carouselPhoto.addEventListener('mouseenter', () => clearInterval(autoRotateIntervalPhoto));
-        carouselPhoto.addEventListener('mouseleave', () => autoRotateIntervalPhoto = setInterval(nextSlidePhoto, 3000));
-
-        function showSlidePhoto(index) {
-            const carouselInner = carouselPhoto.querySelector('.carousel-inner');
-            const totalSlides = carouselPhoto.querySelectorAll('.carousel-item').length;
-            if (index >= totalSlides) {
-                currentIndexPhoto = 0;
-            } else if (index < 0) {
-                currentIndexPhoto = totalSlides - 1;
-            } else {
-                currentIndexPhoto = index;
-            }
-            carouselInner.style.transform = `translateX(-${currentIndexPhoto * 100}%)`;
-            
-            // Preload adjacent images
-            //changes
-            preloadAdjacentImages('photo-carousel', currentIndexPhoto);
-        }
-
-        function nextSlidePhoto() {
-            showSlidePhoto(currentIndexPhoto + 1);
-        }
-
-        function prevSlidePhoto() {
-            showSlidePhoto(currentIndexPhoto - 1);
-        }
-
-        // Doodles Carousel Controls
-        let currentIndexDoodles = 0;
-        let autoRotateIntervalDoodles = setInterval(nextSlideDoodles, 3000);
-
-        const carouselDoodles = document.getElementById('doodles-carousel');
-        carouselDoodles.addEventListener('mouseenter', () => clearInterval(autoRotateIntervalDoodles));
-        carouselDoodles.addEventListener('mouseleave', () => autoRotateIntervalDoodles = setInterval(nextSlideDoodles, 3000));
-
-        function showSlideDoodles(index) {
-            const carouselInner = carouselDoodles.querySelector('.carousel-inner');
-            const totalSlides = carouselDoodles.querySelectorAll('.carousel-item').length;
-            if (index >= totalSlides) {
-                currentIndexDoodles = 0;
-            } else if (index < 0) {
-                currentIndexDoodles = totalSlides - 1;
-            } else {
-                currentIndexDoodles = index;
-            }
-            carouselInner.style.transform = `translateX(-${currentIndexDoodles * 100}%)`;
-            
-            // Preload adjacent images
-            preloadAdjacentImages('doodles-carousel', currentIndexDoodles);
-        }
-
-        function nextSlideDoodles() {
-            showSlideDoodles(currentIndexDoodles + 1);
-        }
-
-        function prevSlideDoodles() {
-            showSlideDoodles(currentIndexDoodles - 1);
-        }
-
-        // Initial preload of adjacent images when page loads
-        window.addEventListener('DOMContentLoaded', () => {
-            preloadAdjacentImages('photo-carousel', 0);
-            preloadAdjacentImages('doodles-carousel', 0);
-        });
-
-        // Intersection Observer for lazy loading when carousel becomes visible
-        if ('IntersectionObserver' in window) {
-            const carouselObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const carousel = entry.target;
-                        const lazyImages = carousel.querySelectorAll('img.lazy-load');
-                        lazyImages.forEach(img => lazyLoadImage(img));
-                    }
-                });
-            }, {
-                rootMargin: '50px'
-            });
-
-            carouselObserver.observe(carouselPhoto);
-            carouselObserver.observe(carouselDoodles);
-        }
-    </script>
-
-    <div style="height: 50px; font-family: 'Fira Code'; display: flex; align-items: center; justify-content: center; background-image: url('assets/Joshua Tree Photo 2023.JPG'); background-size: cover; background-position: center;">
-        <footer>
-            <p style="color: white; background-color: rgb(40,30,40,.4); padding: 5px; display: inline-block; border-radius: 5px; font-size: 1rem; text-align: center;">&copy; 2026 Patrick Chou. All rights reserved. Last Updated 1/27/26</p>
-        </footer>
-    </div>
 </body>
 </html>

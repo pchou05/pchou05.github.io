@@ -5,15 +5,17 @@
 
 import { initTypewriter } from './typewriter.js';
 import { initBoidsPortrait } from './boids-portrait.js';
-import { initScrollAnimation } from './scroll-animation.js';
+import { initNav, initReveal, initGalleries, initLazyVideos } from './ui.js';
 
-// Initialize typewriter effect
+// Hero title
 const heroTitle = document.getElementById('hero-title');
-const titleText = "Hello, I'm Patrick!";
-initTypewriter(heroTitle, titleText, 100, 500);
+initTypewriter(heroTitle, "Hello, I'm Patrick!", 100, 500);
 
-// Initialize boids portrait hero
+// Boids portrait hero
 initBoidsPortrait('boids-canvas', 'assets/boids-points.bin', 'boids-hint');
 
-// Initialize scroll animation
-initScrollAnimation();
+// Page UI
+initNav('site-nav');
+initReveal();
+initGalleries();
+initLazyVideos();
