@@ -7,24 +7,24 @@
     <link rel="stylesheet" href="css/styles.css">
     
     <!-- Preload critical images -->
-    <link rel="preload" as="image" href="assets/lineArtPortrait.png">
+    <link rel="preload" as="fetch" href="assets/boids-points.bin" crossorigin>
     <link rel="preload" as="image" href="assets/orion nebula-1-1-1.jpg">
     <link rel="preload" as="image" href="assets/OhChute.png">
 </head>
 <body>
 
-    <div class="hero" id="hero">
-        <canvas id="particle-canvas"></canvas>
-        <button class="particle-button" id="particle-0"onclick="location.href='#rocketry';">Rocketry</button>
-        <button class="particle-button" id="particle-1" onclick="location.href='#robotics';">Robotics</button>
-        <button class="particle-button" id="particle-2" onclick="location.href='#photography';">Photography</button>
-        <h1 id="hero-title"></h1>
-        <div class="portrait-container" id="portrait-container">
-            <img src="assets/lineArtPortrait.png" alt="Portrait Base" class="portrait-base">
-            <div class="portrait-reveal-layer">
-                <canvas id="reveal-canvas"></canvas>
-            </div>
+    <div class="hero boids-hero" id="hero">
+        <canvas id="boids-canvas" role="img" aria-label="Particle portrait of Patrick. Move the pointer through it to scatter the particles into a flock; click to scatter a burst."></canvas>
+        <div class="boids-copy">
+            <h1 id="hero-title" aria-label="Hello, I'm Patrick!"></h1>
+            <p>I tinker with hardware &mdash; rockets, robots, camera rigs &mdash; and photograph the night sky.</p>
+            <nav class="boids-links" aria-label="Jump to section">
+                <a href="#rocketry">Rocketry</a>
+                <a href="#robotics">Robotics</a>
+                <a href="#photography">Photography</a>
+            </nav>
         </div>
+        <div class="boids-hint" id="boids-hint">move through the portrait &middot; click to scatter</div>
     </div>
 
     <section class="about-me" id="about" style="background-color: #F4F7F5;">

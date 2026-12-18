@@ -281,3 +281,121 @@ header {
 .carousel-control.next {
     right: 10px;
 }
+
+/* ---------- Boids portrait hero ---------- */
+.boids-hero {
+    height: 100vh;
+    min-height: 620px;
+    background-color: #050505;
+    color: #F4F4F2;
+    align-items: flex-start;
+    text-align: left;
+}
+
+#boids-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+    cursor: crosshair;
+}
+
+.boids-copy {
+    position: relative;
+    z-index: 10;
+    padding-left: clamp(16px, 5vw, 64px);
+    max-width: min(560px, 46vw);
+    pointer-events: none;
+}
+
+.boids-copy > * {
+    pointer-events: auto;
+}
+
+.boids-hero h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    min-height: 2.04em;
+    color: #F4F4F2;
+}
+
+.boids-copy p {
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #C9C9C6;
+    margin: 1.2rem 0 0;
+    max-width: 440px;
+}
+
+.boids-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.8rem;
+}
+
+.boids-links a {
+    font-family: 'Fira Code', monospace;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid #55565A;
+    color: #F4F4F2;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.boids-links a:first-child {
+    background-color: #C6FF3D;
+    border-color: #C6FF3D;
+    color: #0A0A0A;
+}
+
+.boids-links a:hover,
+.boids-links a:focus-visible {
+    border-color: #C6FF3D;
+    color: #C6FF3D;
+}
+
+.boids-links a:first-child:hover,
+.boids-links a:first-child:focus-visible {
+    color: #0A0A0A;
+    background-color: #E4FF9E;
+}
+
+.boids-links a:focus-visible {
+    outline: 2px solid #C6FF3D;
+    outline-offset: 3px;
+}
+
+.boids-hint {
+    position: absolute;
+    left: clamp(16px, 5vw, 64px);
+    bottom: 28px;
+    z-index: 10;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: #9A9A9A;
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    .boids-hero {
+        justify-content: flex-start;
+        padding-top: 72px;
+    }
+    .boids-copy {
+        max-width: none;
+        padding-right: 16px;
+    }
+    .boids-hero h1 {
+        min-height: 0;
+    }
+    .boids-hint {
+        display: none;
+    }
+}

@@ -4,8 +4,7 @@
  */
 
 import { initTypewriter } from './typewriter.js';
-import { initPortraitReveal } from './portrait.js';
-import { initParticles } from './particles.js';
+import { initBoidsPortrait } from './boids-portrait.js';
 import { initScrollAnimation } from './scroll-animation.js';
 
 // Initialize typewriter effect
@@ -13,12 +12,8 @@ const heroTitle = document.getElementById('hero-title');
 const titleText = "Hello, I'm Patrick!";
 initTypewriter(heroTitle, titleText, 100, 500);
 
-// Initialize portrait reveal
-initPortraitReveal('portrait-container', 'reveal-canvas', 'assets/SeniorPortrait.png');
-
-// Initialize particles
-const labels = ['Rocketry', 'Robotics', 'Photography'];
-initParticles('particle-canvas', 'hero', 'hero-title', 'portrait-container', labels);
+// Initialize boids portrait hero
+initBoidsPortrait('boids-canvas', 'assets/boids-points.bin', 'boids-hint');
 
 // Initialize scroll animation
 initScrollAnimation();
