@@ -153,19 +153,6 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 700; lette
 /* About */
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .about-text p { margin: 0 0 1rem; color: var(--ink-2); font-size: 1.05rem; }
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    margin-top: 56px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-.stats div { background: var(--panel); padding: 24px; display: grid; gap: 4px; }
-.stats strong { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--lime); line-height: 1.1; }
-.stats span { font: 13px var(--mono); color: var(--muted); }
 
 /* Timeline */
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
@@ -321,7 +308,6 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 700; lette
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     .about-grid, .beyond { grid-template-columns: 1fr; gap: 24px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills { grid-template-columns: 1fr; gap: 20px; }
     .timeline::before { left: 7px; }
     .timeline > li { grid-template-columns: 1fr; padding-left: 32px; }
