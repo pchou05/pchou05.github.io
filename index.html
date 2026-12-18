@@ -18,8 +18,8 @@
         <a class="brand" href="#hero">patrick<span>.</span>chou</a>
         <nav aria-label="Main">
             <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
             <a href="#in-the-works">In the works</a>
+            <a href="#projects">Projects</a>
             <a href="#awards">Awards</a>
             <a href="#photography">Photos</a>
             <a href="#contact" class="nav-cta">Contact</a>
@@ -168,6 +168,32 @@
         </div>
     </section>
 
+    <!-- ========== IN THE WORKS ========== -->
+    <section class="section" id="in-the-works">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="label">In the works</p>
+                <h2>What I'm building now</h2>
+            </div>
+            <article class="feature reveal">
+                <div class="feature-media"><img src="assets/edf-booster-cad.webp" alt="CAD render of the EDF booster: exterior view with the lime catch collar, and a half-section showing the battery tray, intake struts and exhaust steering vanes" loading="lazy"></div>
+                <div class="feature-body">
+                    <p class="status"><span></span>Rev B &middot; thrust testing</p>
+                    <h3>EDF Booster Catch</h3>
+                    <p>A model-scale take on SpaceX's tower catch: a single-fan electric ducted fan (EDF) booster drops from about 9 m, steers itself into a two-arm tower and gets caught on a collar near its top.</p>
+                    <ul>
+                        <li>Built a 3-DOF Monte Carlo catch simulation (fan spool lag, battery sag, navigation noise, wind) to size thrust-to-weight and steering authority before buying hardware</li>
+                        <li>Rev B: 1,274 g with 1.92 thrust-to-weight on a 90 mm 6S EDF; the sim predicts an 82% catch rate with 2 cm navigation and 96-97% with 1 cm</li>
+                        <li>Custom flight computer running guidance and control written in C++, steering through four exhaust vanes on servos over a CAN servo node</li>
+                        <li>Carbon fiber airframe with 3D-printed internals, a sealed battery bay and a full-length internal cable channel</li>
+                    </ul>
+                    <p class="next"><strong>Next:</strong> thrust-stand validation, then indoor drop tests. Long term it becomes the upper stage of a two-stage rocket that flies back to the tower.</p>
+                    <ul class="tags"><li>Controls</li><li>C++</li><li>Custom flight computer</li><li>Monte Carlo sim</li><li>CAD</li><li>Carbon fiber</li></ul>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- ========== PROJECTS ========== -->
     <section class="section" id="projects">
         <div class="wrap">
@@ -243,32 +269,6 @@
                     </div>
                 </article>
             </div>
-        </div>
-    </section>
-
-    <!-- ========== IN THE WORKS ========== -->
-    <section class="section" id="in-the-works">
-        <div class="wrap">
-            <div class="section-head reveal">
-                <p class="label">In the works</p>
-                <h2>What I'm building now</h2>
-            </div>
-            <article class="feature reveal">
-                <div class="feature-media"><img src="assets/edf-booster-cad.webp" alt="CAD render of the EDF booster: exterior view with the lime catch collar, and a half-section showing the battery tray, intake struts and exhaust steering vanes" loading="lazy"></div>
-                <div class="feature-body">
-                    <p class="status"><span></span>Rev B &middot; thrust testing</p>
-                    <h3>EDF Booster Catch</h3>
-                    <p>A model-scale take on SpaceX's tower catch: a single-fan electric ducted fan (EDF) booster drops from about 9 m, steers itself into a two-arm tower and gets caught on a collar near its top.</p>
-                    <ul>
-                        <li>Built a 3-DOF Monte Carlo catch simulation (fan spool lag, battery sag, navigation noise, wind) to size thrust-to-weight and steering authority before buying hardware</li>
-                        <li>Rev B: 1,274 g with 1.92 thrust-to-weight on a 90 mm 6S EDF; the sim predicts an 82% catch rate with 2 cm navigation and 96-97% with 1 cm</li>
-                        <li>Four exhaust vanes on servos through a CAN servo node, flown by ArduPilot with the catch guidance written as a Lua script</li>
-                        <li>Carbon fiber airframe with 3D-printed internals, a sealed battery bay and a full-length internal cable channel</li>
-                    </ul>
-                    <p class="next"><strong>Next:</strong> thrust-stand validation, then indoor drop tests. Long term it becomes the upper stage of a two-stage rocket that flies back to the tower.</p>
-                    <ul class="tags"><li>Controls</li><li>Monte Carlo sim</li><li>ArduPilot</li><li>Lua</li><li>CAD</li><li>Carbon fiber</li></ul>
-                </div>
-            </article>
         </div>
     </section>
 
