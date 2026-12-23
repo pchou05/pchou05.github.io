@@ -66,9 +66,22 @@ export async function initBoidsPortrait(canvasId, pointsUrl, hintId) {
         cv.width = W * dpr; cv.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const mobile = W < 760;
-        const ph = mobile ? Math.min(H * 0.6, W / 0.92) : Math.min(H * 0.92, W * 0.52 / CFG.aspect);
-        const pw = ph * CFG.aspect;
-        const ox = mobile ? (W - pw) / 2 : W * 0.64 - pw / 2 - Math.max(0, W * 0.64 + pw / 2 - W + 20);
+        let ph, pw, ox;
+        if (mobile) {
+            ph = Math.min(H * 0.6, W / 0.92);
+            pw = ph * CFG.aspect;
+            ox = (W - pw) / 2;
+        } else {
+            // Keep the portrait in the space to the right of the hero text
+            const copy = cv.parentElement.querySelector('.hero-copy');
+            const cvLeft = cv.getBoundingClientRect().left;
+            const textRight = copy ? copy.getBoundingClientRect().right - cvLeft + 24 : W * 0.5;
+            const avail = Math.max(W * 0.3, W - textRight - 16);
+            pw = Math.min(H * 0.92 * CFG.aspect, avail);
+            ph = pw / CFG.aspect;
+            ox = textRight + (W - textRight - pw) / 2;
+            if (ox + pw > W) ox = W - pw;
+        }
         const oy = H - ph;
         const spacing = ph / 118;
         for (let i = 0; i < N; i++) {
